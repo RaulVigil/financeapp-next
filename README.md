@@ -1,36 +1,124 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
+  <img src="public/logo-login.png" alt="FinanceApp" width="80" />
+  <h1 align="center">FinanceApp</h1>
+  <p align="center">
+    Aplicación de finanzas personales — Controlá tus ingresos, gastos y deudas.
+  </p>
+</div>
 
-## Getting Started
+<br />
 
-First, run the development server:
+## ✨ Funcionalidades
+
+- **📊 Dashboard** — Resumen mensual con saldo actual, ingresos vs egresos y gráficas interactivas.
+- **💸 Transacciones** — Registro de ingresos y egresos con categorización, estados (pendiente/pagado) y pagos de deudas.
+- **📋 Movimientos** — Historial completo con filtros por tipo, mes y categoría.
+- **💰 Deudas** — Gestión de deudas a pagar y cobrar, con barra de progreso y cuotas mensuales.
+- **📈 Gráficas** — Gasto por categoría (dona) y flujo de caja a 6 meses (barras).
+- **🔐 Autenticación** — Login y registro con JWT, contraseñas hasheadas con bcrypt.
+- **📱 Mobile-first** — Diseño responsive con navegación inferior tipo app.
+
+<br />
+
+## 🛠️ Stack
+
+| Frontend | Backend | Base de datos |
+|---|---|---|
+| Next.js 16 | API Routes (App Router) | MySQL |
+| React 19 | Prisma ORM | |
+| TypeScript 5 | JWT (jose) | |
+| Tailwind CSS 4 | bcryptjs | |
+| Recharts 3 | Zustand (estado) | |
+| Lucide React | react-hot-toast | |
+
+<br />
+
+## 🚀 Empezar
+
+### 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/RaulVigil/financeapp-next.git
+cd financeapp-next
+```
+
+### 2. Instalar dependencias
+
+```bash
+npm install
+```
+
+### 3. Configurar variables de entorno
+
+Copiá el archivo de ejemplo y completá los valores:
+
+```bash
+cp .env.example .env
+```
+
+Editar `.env`:
+
+```env
+DATABASE_URL="mysql://usuario:contraseña@localhost:3306/finance_db"
+JWT_SECRET_KEY="tu-clave-secreta"
+```
+
+### 4. Sincronizar base de datos
+
+```bash
+npx prisma db push
+```
+
+> **Nota:** Las categorías deben poblarse manualmente en la base de datos o mediante un seed.
+
+### 5. Iniciar dev server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrir [http://localhost:3000](http://localhost:3000) 🚀
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+<br />
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📁 Estructura del proyecto
 
-## Learn More
+```
+src/
+├── app/
+│   ├── (auth)/               # Rutas protegidas (requieren login)
+│   │   ├── dashboard/        # Panel principal
+│   │   ├── movimientos/      # Historial de transacciones
+│   │   ├── deudas/           # Gestión de deudas
+│   │   ├── perfil/           # Perfil de usuario
+│   │   └── transacciones/    # Nueva transacción
+│   ├── api/                  # API Routes
+│   │   ├── auth/             # login + register
+│   │   ├── categorias/       # CRUD categorías
+│   │   ├── transacciones/    # CRUD transacciones + gráficas
+│   │   └── deudas/           # CRUD deudas + detalle
+│   └── registro/             # Página de registro
+├── components/               # Componentes reutilizables
+├── lib/                      # Utilitarios (db, auth, jwt, api)
+├── store/                    # Estado global (Zustand)
+└── types/                    # Interfaces TypeScript
+```
 
-To learn more about Next.js, take a look at the following resources:
+<br />
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🗄️ Modelo de datos
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **usuarios** — Usuarios con saldo, roles y verificación.
+- **categorias** — Categorías de transacciones.
+- **transacciones** — Ingresos/Egresos con estados: pendiente, pagado, cancelado, programado.
+- **deudas** — Deudas a pagar o cobrar con cuotas y saldo pendiente.
 
-## Deploy on Vercel
+<br />
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📦 Despliegue
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+La app está lista para desplegar en [Vercel](https://vercel.com/).
+
+```bash
+npm run build
+```
