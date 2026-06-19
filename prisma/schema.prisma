@@ -1,0 +1,112 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model usuarios {
+  usuario_id         Int             @id @default(autoincrement())
+  nombre             String          @db.VarChar(100)
+  email              String          @unique @db.VarChar(100)
+  contrasena         String          @db.VarChar(255)
+  saldo_actual       Decimal         @default(0.00) @db.Decimal(10, 2)
+  tipo_usuario       tipo_usuario    @default(Usuario)
+  estado             estado_usuario  @default(Activo)
+  esta_verificado    Boolean         @default(false) @db.TinyInt
+  token_verificacion String?         @db.VarChar(255)
+  fecha_verificacion DateTime?       @db.DateTime
+  fecha_creacion     DateTime        @default(now()) @db.Timestamp(0)
+  fecha_actualizacion DateTime       @default(now()) @updatedAt @db.Timestamp(0)
+
+  transacciones transacciones[]
+  deudas        deudas[]
+
+  @@map("usuarios")
+}
+
+model categorias {
+  categoria_id  Int             @id @default(autoincrement())
+  nombre        String          @unique @db.VarChar(100)
+
+  transacciones transacciones[]
+
+  @@map("categorias")
+}
+
+model transacciones {
+  transaccion_id      Int                     @id @default(autoincrement())
+  usuario_id          Int
+  fecha               DateTime                @db.Date
+  tipo                tipo_transaccion
+  monto               Decimal                 @db.Decimal(10, 2)
+  estado              estado_transaccion      @default(pendiente)
+  saldo_despues       Decimal?                @db.Decimal(10, 2)
+  descripcion         String?                 @db.VarChar(255)
+  categoria_id        Int
+  deuda_id            Int?
+  presupuesto_estimado Decimal?               @db.Decimal(10, 2)
+
+  usuario    usuarios    @relation(fields: [usuario_id], references: [usuario_id])
+  categoria  categorias  @relation(fields: [categoria_id], references: [categoria_id])
+  deuda      deudas?     @relation(fields: [deuda_id], references: [deuda_id])
+
+  @@index([usuario_id])
+  @@index([categoria_id])
+  @@index([deuda_id])
+  @@map("transacciones")
+}
+
+model deudas {
+  deuda_id            Int              @id @default(autoincrement())
+  usuario_id          Int
+  nombre_deuda        String           @db.VarChar(150)
+  tipo_deuda          tipo_deuda
+  monto_total_inicial Decimal          @db.Decimal(10, 2)
+  cuota_mensual       Decimal          @db.Decimal(10, 2)
+  saldo_pendiente     Decimal          @db.Decimal(10, 2)
+  fecha_inicio        DateTime         @db.Date
+  fecha_vencimiento   DateTime?        @db.Date
+  estado              estado_deuda     @default(Activa)
+
+  usuario       usuarios        @relation(fields: [usuario_id], references: [usuario_id])
+  transacciones transacciones[]
+
+  @@index([usuario_id])
+  @@map("deudas")
+}
+
+enum tipo_usuario {
+  Admin
+  Usuario
+}
+
+enum estado_usuario {
+  Activo
+  Inactivo
+  Bloqueado
+}
+
+enum tipo_transaccion {
+  Ingreso
+  Egreso
+}
+
+enum estado_transaccion {
+  pendiente
+  pagado
+  cancelado
+  programado
+}
+
+enum tipo_deuda {
+  Pagar
+  Cobrar
+}
+
+enum estado_deuda {
+  Activa
+  Pagada
+}
