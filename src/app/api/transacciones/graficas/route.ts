@@ -25,10 +25,10 @@ export async function GET(request: Request) {
     });
 
     const categoriasMap = new Map(
-      (await prisma.categorias.findMany()).map((c) => [c.categoria_id, c.nombre])
+      (await prisma.categorias.findMany()).map((c: any) => [c.categoria_id, c.nombre])
     );
 
-    const gastosData = gastosPorCategoria.map((g) => ({
+    const gastosData = gastosPorCategoria.map((g: any) => ({
       nombre: categoriasMap.get(g.categoria_id) || "Otros",
       valor: Number(g._sum.monto ?? 0),
     }));

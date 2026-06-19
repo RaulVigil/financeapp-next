@@ -25,7 +25,7 @@ export async function POST(request: Request) {
     if (tipo === "Ingreso") estado = "pagado";
 
     // Transacción atómica
-    const result = await prisma.$transaction(async (tx) => {
+    const result = await prisma.$transaction(async (tx: any) => {
       const usuario = await tx.usuarios.findUnique({ where: { usuario_id } });
       if (!usuario) throw new Error("Usuario no encontrado");
 
@@ -129,7 +129,7 @@ export async function GET(request: Request) {
       orderBy: { fecha: "desc" },
     });
 
-    const mapped = transacciones.map((t) => ({
+    const mapped = transacciones.map((t: any) => ({
       ...t,
       monto: Number(t.monto),
       saldo_despues: t.saldo_despues ? Number(t.saldo_despues) : null,
@@ -137,11 +137,11 @@ export async function GET(request: Request) {
       categoria: t.categoria.nombre,
     }));
 
-    const ingresos = mapped.filter((t) => t.tipo === "Ingreso");
-    const egresos = mapped.filter((t) => t.tipo === "Egreso");
+    const ingresos = mapped.filter((t: any) => t.tipo === "Ingreso");
+    const egresos = mapped.filter((t: any) => t.tipo === "Egreso");
 
-    const ingresosMonto = ingresos.filter((t) => t.estado === "pagado").reduce((s, t) => s + t.monto, 0);
-    const egresosMonto = egresos.filter((t) => t.estado === "pagado").reduce((s, t) => s + t.monto, 0);
+    const ingresosMonto = ingresos.filter((t: any) => t.estado === "pagado").reduce((s: number, t: any) => s + t.monto, 0);
+    const egresosMonto = egresos.filter((t: any) => t.estado === "pagado").reduce((s: number, t: any) => s + t.monto, 0);
 
     const saldoActual = Number(
       (await prisma.usuarios.findUnique({

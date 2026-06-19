@@ -13,7 +13,7 @@ export async function POST(
   const transaccionId = parseInt(id);
 
   try {
-    const result = await prisma.$transaction(async (tx) => {
+    const result = await prisma.$transaction(async (tx: any) => {
       const transaccion = await tx.transacciones.findUnique({
         where: { transaccion_id: transaccionId },
       });

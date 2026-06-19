@@ -30,7 +30,7 @@ export async function GET(request: Request) {
       orderBy: { fecha: "desc" },
     });
 
-    const mapped = transacciones.map((t) => ({
+    const mapped = transacciones.map((t: any) => ({
       ...t,
       monto: Number(t.monto),
       saldo_despues: t.saldo_despues ? Number(t.saldo_despues) : null,
@@ -38,11 +38,11 @@ export async function GET(request: Request) {
       categoria: t.categoria.nombre,
     }));
 
-    const ingresos = mapped.filter((t) => t.tipo === "Ingreso");
-    const egresos = mapped.filter((t) => t.tipo === "Egreso");
+    const ingresos = mapped.filter((t: any) => t.tipo === "Ingreso");
+    const egresos = mapped.filter((t: any) => t.tipo === "Egreso");
 
-    const totalIngresos = ingresos.filter((t) => t.estado === "pagado").reduce((s, t) => s + t.monto, 0);
-    const totalEgresos = egresos.filter((t) => t.estado === "pagado").reduce((s, t) => s + t.monto, 0);
+    const totalIngresos = ingresos.filter((t: any) => t.estado === "pagado").reduce((s: number, t: any) => s + t.monto, 0);
+    const totalEgresos = egresos.filter((t: any) => t.estado === "pagado").reduce((s: number, t: any) => s + t.monto, 0);
 
     const saldoActual = Number(
       (await prisma.usuarios.findUnique({

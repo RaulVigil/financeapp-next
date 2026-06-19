@@ -16,7 +16,7 @@ export async function GET(request: Request) {
     return NextResponse.json({
       status: 200,
       message: "Listado de deudas",
-      data: deudas.map((d) => ({
+      data: deudas.map((d: any) => ({
         ...d,
         monto_total_inicial: Number(d.monto_total_inicial),
         cuota_mensual: Number(d.cuota_mensual),

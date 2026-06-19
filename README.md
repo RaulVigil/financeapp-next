@@ -45,7 +45,7 @@ cd financeapp-next
 ### 2. Instalar dependencias
 
 ```bash
-npm install
+pnpm install
 ```
 
 ### 3. Configurar variables de entorno
@@ -66,7 +66,7 @@ JWT_SECRET_KEY="tu-clave-secreta"
 ### 4. Sincronizar base de datos
 
 ```bash
-npx prisma db push
+pnpm prisma db push
 ```
 
 > **Nota:** Las categorías deben poblarse manualmente en la base de datos o mediante un seed.
@@ -74,7 +74,7 @@ npx prisma db push
 ### 5. Iniciar dev server
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 Abrir [http://localhost:3000](http://localhost:3000) 🚀
@@ -120,5 +120,5 @@ src/
 La app está lista para desplegar en [Vercel](https://vercel.com/).
 
 ```bash
-npm run build
+pnpm build
 ```

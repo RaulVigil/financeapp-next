@@ -39,7 +39,7 @@ export async function GET(request: Request) {
         saldo_pendiente: Number(deuda.saldo_pendiente),
         fecha_inicio: deuda.fecha_inicio.toISOString().split("T")[0],
         fecha_vencimiento: deuda.fecha_vencimiento?.toISOString().split("T")[0] ?? null,
-        transacciones: transacciones.map((t) => ({
+        transacciones: transacciones.map((t: any) => ({
           ...t,
           monto: Number(t.monto),
           saldo_despues: t.saldo_despues ? Number(t.saldo_despues) : null,
